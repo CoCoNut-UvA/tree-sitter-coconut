@@ -1,0 +1,508 @@
+=========
+enum
+=========
+
+enum binop {
+    prefix = BO,
+    values {
+        add, sub, mul, div, rem
+    }
+};
+
+---------
+
+(source_file
+  (enum
+    (ident)
+    (prefix
+      (ident))
+    (values
+      (ident)
+      (ident)
+      (ident)
+      (ident)
+      (ident))))
+
+=========
+comments
+=========
+
+enum binop { // one
+    // prefix = BO,
+    values /* comment */ {
+        add, sub, mul, div, rem,
+    }
+}
+
+---------
+
+(source_file
+  (enum
+    (ident)
+    (line_comment)
+    (line_comment)
+    (values
+      (block_comment)
+      (ident)
+      (ident)
+      (ident)
+      (ident)
+      (ident))))
+
+=========
+node
+=========
+
+root node BinOp {
+    children {
+        Expr left { constructor, mandatory },
+        Expr right { constructor, mandatory }
+    },
+    attributes {
+        BinOpEnum op { constructor },
+        user size_t ctentry
+    }
+};
+
+---------
+
+(source_file
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime)))
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime))))
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications))
+      (attribute
+        (ident)
+        (ident)))))
+
+=========
+lifetime
+=========
+
+root node BinOp {
+    children {
+        Expr left { constructor, mandatory},
+        Expr right { constructor, mandatory}
+    },
+    attributes {
+        BinOpEnum op { constructor }
+    },
+    lifetime {
+        disallowed (Stage1.TBO -> Stage3.OPT],
+        mandatory ->
+    }
+};
+
+---------
+
+(source_file
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime)))
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime))))
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications)))
+    (lifetimes
+      (lifetime
+        (lifetime_range
+          (range_spec
+            (ident)
+            (ident)))
+        (lifetime_range
+          (range_spec
+            (ident)
+            (ident))))
+      (lifetime))))
+
+=========
+lifetime2
+=========
+
+node setreference {
+    children {
+        id reference
+    },
+
+    lifetime {
+        allowed (-> semantic] // Same as disallowed (semantic ->)
+    }
+};
+
+node setoperation {
+    children {
+        setexpr left {constructor, mandatory},
+        setexpr right {constructor, mandatory }
+    },
+    attributes {
+        setoperation_type type { constructor }
+    },
+    lifetime {
+        disallowed (semantic ->)
+    }
+};
+
+---------
+
+(source_file
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident)))
+    (lifetimes
+      (lifetime
+        (lifetime_range)
+        (lifetime_range
+          (range_spec
+            (ident))))
+      (line_comment)))
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime)))
+      (child
+        (ident)
+        (ident)
+        (specifications
+          (lifetime))))
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications)))
+    (lifetimes
+      (lifetime
+        (lifetime_range
+          (range_spec
+            (ident)))
+        (lifetime_range)))))
+
+=========
+equations
+=========
+
+nodeset tree {
+    nodes = {binop, leaf},
+    attributes {
+        int sum {synthesized},
+        int depth {inherited}
+    }
+};
+
+root node prog {
+    children {
+        tree tree
+    },
+    attributes {
+        int sum {synthesized}
+    },
+    equations {
+        tree.depth = {args = {}},
+        this.sum = {args = {tree.sum}}
+    }
+};
+
+node binop {
+    children {
+        tree left,
+        tree right
+    },
+    equations {
+        this.sum = {args = {left.sum, right.sum}},
+        left.depth = {args = {this.depth}},
+        right.depth = {args = {this.depth}}
+    }
+};
+
+node leaf {
+    attributes {
+        int val {constructor}
+    },
+    equations {
+        this.sum = {args = {this.val}}
+    }
+};
+
+---------
+
+(source_file
+  (nodeset
+    (ident)
+    (nodes
+      (set_expression
+        (ident)
+        (ident)))
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications))
+      (attribute
+        (ident)
+        (ident)
+        (specifications))))
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident)))
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications)))
+    (equations
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args)))
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args
+            (equation_dependency
+              (ident)
+              (ident)))))))
+  (node
+    (ident)
+    (children
+      (child
+        (ident)
+        (ident))
+      (child
+        (ident)
+        (ident)))
+    (equations
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args
+            (equation_dependency
+              (ident)
+              (ident))
+            (equation_dependency
+              (ident)
+              (ident)))))
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args
+            (equation_dependency
+              (ident)
+              (ident)))))
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args
+            (equation_dependency
+              (ident)
+              (ident)))))))
+  (node
+    (ident)
+    (attributes
+      (attribute
+        (ident)
+        (ident)
+        (specifications)))
+    (equations
+      (equation
+        (equation_target
+          (ident)
+          (ident))
+        (equation_product
+          (equation_args
+            (equation_dependency
+              (ident)
+              (ident))))))))
+
+=========
+phase
+=========
+
+start phase RootPhase {
+    info = "Denotes the entry point of \" your compiler",
+
+    actions {
+        pass scanparse;
+        Print;
+    }
+};
+
+phase ConstantFolding {
+    uid = CF,
+    gate = isConstantFoldingEnabled,
+
+    actions {
+        constantFoldOperators;
+    }
+};
+
+start cycle Thing {
+    actions {
+        cycle Inner {
+            actions {
+                constantFold;
+            }
+        };
+
+        phase Stuff {
+            actions {}
+        };
+    }
+}
+
+---------
+
+(source_file
+  (phase
+    (ident)
+    (info
+      (string
+        (string_escape)))
+    (actions
+      (pass
+        (ident))
+      (ident)))
+  (phase
+    (ident)
+    (uid
+      (ident))
+    (gate
+      (ident))
+    (actions
+      (ident)))
+  (cycle
+    (ident)
+    (actions
+      (cycle
+        (ident)
+        (actions
+          (ident)))
+      (phase
+        (ident)
+        (actions)))))
+
+=========
+nodeset
+=========
+
+nodeset Link = Expr | Stmt;
+nodeset Expr = {Var, Cast} | Constant;
+
+nodeset link = (action | {inode, inodeset, id});
+
+nodeset Vars {
+    nodes = {VarLet, Var},
+
+    attributes {
+        string name,
+        Link decl
+    }
+};
+
+---------
+
+(source_file
+  (nodeset
+    (ident)
+    (set_expression
+      (ident)
+      (ident)))
+  (nodeset
+    (ident)
+    (set_expression
+      (ident)
+      (ident)
+      (ident)))
+  (nodeset
+    (ident)
+    (set_expression
+      (set_expression
+        (ident)
+        (ident)
+        (ident)
+        (ident))))
+  (nodeset
+    (ident)
+    (nodes
+      (set_expression
+        (ident)
+        (ident)))
+    (attributes
+      (attribute
+        (ident)
+        (ident))
+      (attribute
+        (ident)
+        (ident)))))
+
+=========
+traversal
+=========
+
+traversal RenameFor {
+    uid = RFOR,
+    nodes = {For, VarLet, Var},
+    travdata {
+        int changes_made
+    }
+};
+
+---------
+
+(source_file
+  (traversal
+    (ident)
+    (uid
+      (ident))
+    (nodes
+      (set_expression
+        (ident)
+        (ident)
+        (ident)))
+    (travdata
+      (travdatum
+        (ident)
+        (ident)))))

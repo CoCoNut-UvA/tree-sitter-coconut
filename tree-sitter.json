@@ -1,0 +1,47 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "coconut",
+      "camelcase": "Coconut",
+      "title": "CoCoNut",
+      "scope": "source.coconut",
+      "file-types": [
+        "ccn"
+      ],
+      "highlights": [
+        "queries/neovim/highlights.scm"
+      ],
+      "injections": [
+        "queries/neovim/injections.scm"
+      ],
+      "tags": [
+        "queries/helix/tags.scm"
+      ],
+      "injection-regex": "^coconut|ccn$",
+      "class-name": "TreeSitterCoconut"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "a tree-sitter grammar for the CoCoNut DSL",
+    "authors": [
+      {
+        "name": "anon"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/CoCoNut-UvA/tree-sitter-coconut"
+    }
+  },
+  "bindings": {
+    "c": true,
+    "go": true,
+    "node": true,
+    "python": true,
+    "rust": true,
+    "swift": true,
+    "zig": false
+  }
+}
